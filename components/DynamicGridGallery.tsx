@@ -8,12 +8,12 @@ import { skills } from "@/data/portfolio";
 // Grid track expansion adapted from useLayouts' MIT-licensed Dynamic Grid Gallery.
 export default function DynamicGridGallery() {
   const [selected, setSelected] = useState(0);
-  const [preview, setPreview] = useState<number | null>(null);
   const touchStart = useRef<{ x: number; y: number } | null>(null);
-  const active = preview ?? selected;
+  // Keep the expanded tracks tied to an intentional selection. Hover-driven
+  // track changes move the cards under the pointer and cause rapid re-hovering.
+  const active = selected;
 
   function move(offset: number) {
-    setPreview(null);
     setSelected((index) => (index + offset + skills.length) % skills.length);
   }
 
@@ -56,7 +56,6 @@ export default function DynamicGridGallery() {
           gridTemplateRows: track(2, Math.floor(active / 3)),
           "--mobile-rows": track(3, Math.floor(active / 2)),
         } as CSSProperties}
-        onPointerLeave={() => setPreview(null)}
         onTouchStart={(event) => {
           const touch = event.touches[0];
           if (touch) touchStart.current = { x: touch.clientX, y: touch.clientY };
@@ -69,13 +68,11 @@ export default function DynamicGridGallery() {
             className="skill-card"
             key={item.name}
             data-active={active === index}
-            onPointerEnter={(event) => { if (event.pointerType === "mouse") setPreview(index); }}
           >
             <button
               type="button"
               aria-pressed={selected === index}
-              onFocus={() => setPreview(null)}
-              onClick={() => { setPreview(null); setSelected(index); }}
+              onClick={() => setSelected(index)}
             >
               <span className="skill-logos" aria-hidden="true">
                 {item.logos.length ? item.logos.map((logo) => (
@@ -84,12 +81,10 @@ export default function DynamicGridGallery() {
               </span>
               <span>{item.name}</span>
             </button>
-            {active === index && (
-              <div className="skill-card-detail">
-                <p>{item.description}</p>
-                <a href={item.href}>{item.project}</a>
-              </div>
-            )}
+            <div className="skill-card-detail">
+              <p>{item.description}</p>
+              <a href={item.href}>{item.project}</a>
+            </div>
           </div>
         ))}
       </div>

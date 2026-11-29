@@ -1,5 +1,7 @@
 import Image from "next/image";
+import TextRevealCard from "@/components/TextRevealCard";
 import { Github } from "lucide-react";
+import { PixelFillButton } from "@/components/spaceui/pixel-fill-button";
 import DynamicGridGallery from "@/components/DynamicGridGallery";
 import LaptopMockup from "@/components/LaptopMockup";
 import NovaSweep from "@/components/backgrounds/NovaSweep";
@@ -31,6 +33,22 @@ export default function HomePage() {
             <p className="intro">I design and build websites and Telegram bots.</p>
           </div>
           <a className="scroll-link" href="#projects">Selected work <span aria-hidden="true">↓</span></a>
+        </section>
+
+        <section className="intro-bridge" aria-labelledby="intro-bridge-title">
+          <div className="intro-bridge__inner">
+            <p className="intro-bridge__body">I design websites and build Telegram bots.</p>
+            <h2 id="intro-bridge-title">
+              <TextRevealCard
+                text="You know the business"
+                revealText={<em>I know the chemistry</em>}
+              />
+            </h2>
+            <div className="intro-bridge__actions">
+              <a className="intro-bridge__button intro-bridge__button--primary" href="#projects">Explore selected work <span aria-hidden="true">↘</span></a>
+              <a className="intro-bridge__button intro-bridge__button--secondary" href="#skills">Browse my skills</a>
+            </div>
+          </div>
         </section>
 
         <section className="shell work" id="projects" aria-label="Selected work">
@@ -67,13 +85,31 @@ export default function HomePage() {
         <section className="shell about" id="about" aria-labelledby="about-title">
           <h2 id="about-title">About me</h2>
           <div>
-            <p>I’m {profile.name}, a web and Telegram bot developer. I’ve worked with {profile.experience.join(" and ")}.</p>
+            <p>I’m {profile.name}. I design websites and build Telegram bots. I’ve worked with {profile.experience.join(" and ")}.</p>
             <dl className="profile-details">
               <div><dt>Education</dt><dd>{profile.education}</dd></div>
               <div><dt>Born</dt><dd>{profile.born}</dd></div>
             </dl>
             <a className="contact-link" href={profile.github}><Github size={18} aria-hidden="true" /> @{profile.handle}</a>
           </div>
+        </section>
+
+        <section className="shell contact-cta" aria-labelledby="contact-title">
+          <NovaSweep className="section-sweep section-sweep--contact" color="#35d5ee" backgroundColor="#111111" rotation={34} speed={0.18} resolutionScale={0.45} />
+          <div className="contact-cta__copy">
+            <p className="label">Have a project in mind?</p>
+            <h2 id="contact-title">Let’s build<br /><span>something good.</span></h2>
+            <p>Get in touch and tell me what you’re working on.</p>
+          </div>
+          <PixelFillButton
+            href="mailto:parhamafzal@proton.me"
+            aria-label="Email Parham Afzal at parhamafzal@proton.me"
+            borderEffect="metal"
+            metalPreset="chrome"
+            pixelColor="#ffffff"
+          >
+            parhamafzal@proton.me
+          </PixelFillButton>
         </section>
       </div>
 

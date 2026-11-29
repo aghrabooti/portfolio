@@ -56,5 +56,5 @@ export const skills = [
   { name: "Python & Telegram", logos: ["python", "telegram"], description: "I used Python and the Telegram Bot API to handle academy sign-ups and messages directly in Telegram.", project: "Telegram bots", href: "#telegram-systems" },
   { name: "PostgreSQL & Supabase", logos: ["postgresql", "supabase"], description: "I used Supabase and PostgreSQL for the data layer of the Azizi Academy site.", project: "Azizi Academy", href: "#azizi-store" },
   { name: "Responsive Web Design", logos: [], description: "I designed the Azizi Academy site so students could browse the course packages on desktop and smaller screens.", project: "Azizi Academy", href: "#azizi-store" },
-  { name: "RTL & Unicode", logos: ["unicode"], description: "I used Unicode bidirectional text and RTL layout in ParsiChin to make Persian sentences containing English words easier to read.", project: "ParsiChin", href: "#parsichin" },
+  { name: "Telegram Bot Flows", logos: ["telegram"], description: "I designed the academy bot’s conversation flow so students could sign up and get replies inside Telegram.", project: "Telegram bots", href: "#telegram-systems" },
 ] as const;

@@ -11,7 +11,7 @@ export const site = {
   // contact section will link it automatically.
   email: null as string | null,
   githubSince: "2023",
-  title: "Parham Afzal — Software Developer",
+  title: "Parham Afzal — Web Designer & Telegram Bot Developer",
   description:
-    "Portfolio of Parham Afzal: web platforms, Telegram bots, and browser tools — drawn as one connected system. Every claim links back to a public repository.",
+    "Web design and Telegram bot development by Parham Afzal.",
 };
